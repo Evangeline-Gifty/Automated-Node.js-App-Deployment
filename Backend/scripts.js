@@ -1,34 +1,33 @@
-const API_URL = "http://backend-service:5000/products";
+const express = require("express");
 
-async function getProducts() {
-    const response = await fetch(API_URL);
-    const data = await response.json();
+const app = express();
 
-    let html = "";
+app.use(express.json());
 
-    data.forEach(product => {
-        html += `<li>${product.name} - ₹${product.price}</li>`;
+let products = [
+    {
+        name: "Laptop",
+        price: 50000
+    }
+];
+
+app.get("/products", (req, res) => {
+    res.json(products);
+});
+
+app.post("/products", (req, res) => {
+    const { name, price } = req.body;
+
+    products.push({
+        name,
+        price
     });
 
-    document.getElementById("products").innerHTML = html;
-}
-
-async function addProduct() {
-    const name = document.getElementById("name").value;
-    const price = document.getElementById("price").value;
-
-    await fetch(API_URL, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            name,
-            price
-        })
+    res.json({
+        message: "Product Added"
     });
+});
 
-    getProducts();
-}
-
-getProducts();
+app.listen(3000, () => {
+    console.log("Server running on port 3000");
+});

@@ -2,10 +2,10 @@ FROM node:20
 
 WORKDIR /app
 
-COPY . . 
+COPY . .
 
 RUN npm install
 
 EXPOSE 3000
 
-CMD [ "npm", "start" ]
+CMD ["node", "scripts.js"]
